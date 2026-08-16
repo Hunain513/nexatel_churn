@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaTel AI — Enterprise Churn Prediction & Retention Intelligence</title>
+  <meta name="description" content="Production-ready machine learning platform for real-time customer churn prediction, risk analysis, and automated retention recommendations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Background Glow & Ambient Effects -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Main Container -->
+  <div class="app-wrapper">
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-tower-broadcast"></i>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title">
+            <span>NexaTel</span> <span class="ai-badge">AI INTELLIGENCE</span>
+          </div>
+          <p class="brand-subtitle">Customer Churn Prediction & Retention Engine</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="status-pill online">
+          <span class="status-dot"></span>
+          <span>Model Live: LogisticRegression (37 Features)</span>
+        </div>
+        <a href="https://render.com" target="_blank" class="deploy-pill" title="Ready for Render Cloud Deployment">
+          <i class="fa-solid fa-cloud-bolt"></i>
+          <span>Render Ready</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs-container">
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="single-predict" id="tab-single-btn">
+          <i class="fa-solid fa-user-astronaut"></i>
+          <span>Single Customer Prediction</span>
+        </button>
+        <button class="nav-tab" data-tab="batch-predict" id="tab-batch-btn">
+          <i class="fa-solid fa-file-csv"></i>
+          <span>Batch CSV Intelligence</span>
+        </button>
+        <button class="nav-tab" data-tab="model-info" id="tab-model-btn">
+          <i class="fa-solid fa-brain"></i>
+          <span>Model Architecture & Weights</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: SINGLE CUSTOMER PREDICTION                                 -->
+      <!-- ================================================================= -->
+      <section class="tab-pane active" id="pane-single-predict">
+        
+        <!-- Preset Profiles Bar -->
+        <div class="presets-card glass-panel">
+          <div class="presets-header">
+            <div class="presets-title">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Quick Test Presets:</span>
+            </div>
+            <span class="presets-hint">Load pre-configured customer archetypes to test model responses instantly</span>
+          </div>
+          <div class="presets-buttons">
+            <button type="button" class="preset-btn danger" onclick="loadPreset('high_risk')">
+              <span class="preset-icon">🚨</span>
+              <div class="preset-text">
+                <strong>Critical High Risk</strong>
+                <small>Fiber, Month-to-Month, E-Check, 2 mo</small>
+              </div>
+            </button>
+            <button type="button" class="preset-btn success" onclick="loadPreset('loyal')">
+              <span class="preset-icon">🛡️</span>
+              <div class="preset-text">
+                <strong>Loyal Long-Term</strong>
+                <small>DSL, 2-Year Contract, Auto-Pay, 65 mo</small>
+              </div>
+            </button>
+            <button type="button" class="preset-btn warning" onclick="loadPreset('moderate')">
+              <span class="preset-icon">⚖️</span>
+              <div class="preset-text">
+                <strong>Moderate Risk</strong>
+                <small>Fiber, 1-Year Contract, Credit Card, 18 mo</small>
+              </div>
+            </button>
+            <button type="button" class="preset-btn purple" onclick="loadPreset('streamer')">
+              <span class="preset-icon">🎬</span>
+              <div class="preset-text">
+                <strong>Senior Streamer</strong>
+                <small>Fiber, Multi-Streaming, E-Check, 14 mo</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Two-Column Prediction Grid -->
+        <div class="prediction-grid">
+          
+          <!-- Left Column: Input Form -->
+          <div class="form-container">
+            <form id="prediction-form" class="glass-panel main-form">
+              
+              <!-- Section 1: Customer Demographics -->
+              <div class="form-section">
+                <div class="section-header">
+                  <i class="fa-solid fa-id-card"></i>
+                  <h3>1. Customer Demographics</h3>
+                </div>
+                
+                <div class="form-row grid-4">
+                  <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <div class="select-wrapper">
+                      <select id="gender" name="gender" class="form-control">
+                        <option value="Female">Female</option>
+                        <option value="Male" selected>Male</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="senior_citizen">Senior Citizen</label>
+                    <div class="select-wrapper">
+                      <select id="senior_citizen" name="senior_citizen" class="form-control">
+                        <option value="0" selected>No (Under 65)</option>
+                        <option value="1">Yes (65+)</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="partner">Has Partner</label>
+                    <div class="select-wrapper">
+                      <select id="partner" name="partner" class="form-control">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="dependents">Has Dependents</label>
+                    <div class="select-wrapper">
+                      <select id="dependents" name="dependents" class="form-control">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Account, Contract & Tenure -->
+              <div class="form-section">
+                <div class="section-header">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                  <h3>2. Account & Tenure</h3>
+                </div>
+
+                <div class="form-row grid-2">
+                  <!-- Tenure Slider & Input -->
+                  <div class="form-group tenure-group-box">
+                    <div class="label-with-badge">
+                      <label for="tenure">Customer Tenure</label>
+                      <span class="badge-pill" id="tenure-group-badge">Tenure Group: 0-12 mo</span>
+                    </div>
+                    <div class="slider-container">
+                      <input type="range" id="tenure-slider" min="0" max="72" value="12" class="range-slider" oninput="syncTenure(this.value)">
+                      <div class="slider-meta">
+                        <span>0 mo</span>
+                        <div class="slider-value-display">
+                          <input type="number" id="tenure" name="tenure" min="0" max="120" value="12" class="form-control number-compact" oninput="syncTenureSlider(this.value)">
+                          <span class="unit">Months</span>
+                        </div>
+                        <span>72+ mo</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Contract Type -->
+                  <div class="form-group">
+                    <label for="contract">Contract Terms</label>
+                    <div class="select-wrapper">
+                      <select id="contract" name="contract" class="form-control highlight-select" onchange="updateDerivedPreview()">
+                        <option value="Month-to-month" selected>Month-to-month (High Churn Correlation)</option>
+                        <option value="One year">One year (Moderate Retention)</option>
+                        <option value="Two year">Two year (High Retention)</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                    <small class="field-hint">Longer contracts significantly diminish churn probability.</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 3: Billing & Financials -->
+              <div class="form-section">
+                <div class="section-header">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  <h3>3. Billing & Financials</h3>
+                </div>
+
+                <div class="form-row grid-3">
+                  <div class="form-group">
+                    <label for="payment_method">Payment Method</label>
+                    <div class="select-wrapper">
+                      <select id="payment_method" name="payment_method" class="form-control" onchange="updateDerivedPreview()">
+                        <option value="Electronic check" selected>Electronic check (Risk Trigger)</option>
+                        <option value="Mailed check">Mailed check</option>
+                        <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                        <option value="Credit card (automatic)">Credit card (automatic)</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="paperless_billing">Paperless Billing</label>
+                    <div class="select-wrapper">
+                      <select id="paperless_billing" name="paperless_billing" class="form-control">
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="monthly_charges">Monthly Charges ($)</label>
+                    <div class="input-prefix-wrapper">
+                      <span class="input-prefix">$</span>
+                      <input type="number" id="monthly_charges" name="monthly_charges" step="0.05" min="0" max="250" value="75.00" class="form-control" oninput="handleChargesChange()">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-row grid-2">
+                  <div class="form-group">
+                    <div class="label-with-action">
+                      <label for="total_charges">Total Charges ($)</label>
+                      <button type="button" class="btn-text" onclick="autoCalculateTotalCharges()">
+                        <i class="fa-solid fa-calculator"></i> Auto-Calculate
+                      </button>
+                    </div>
+                    <div class="input-prefix-wrapper">
+                      <span class="input-prefix">$</span>
+                      <input type="number" id="total_charges" name="total_charges" step="0.50" min="0" value="900.00" class="form-control" oninput="updateDerivedPreview()">
+                    </div>
+                  </div>
+
+                  <div class="derived-preview-box">
+                    <div class="preview-title"><i class="fa-solid fa-microchip"></i> Live Engine Feature Preview</div>
+                    <div class="preview-metrics">
+                      <div class="p-metric">
+                        <span class="p-lbl">Total Services:</span>
+                        <span class="p-val" id="preview-total-services">2</span>
+                      </div>
+                      <div class="p-metric">
+                        <span class="p-lbl">Spend Ratio:</span>
+                        <span class="p-val" id="preview-spend-ratio">$75.00/mo</span>
+                      </div>
+                      <div class="p-metric">
+                        <span class="p-lbl">High Risk Flag:</span>
+                        <span class="p-val flag-pill" id="preview-risk-flag">Active (1)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 4: Telecom & Connectivity Services -->
+              <div class="form-section">
+                <div class="section-header">
+                  <i class="fa-solid fa-network-wired"></i>
+                  <h3>4. Telecom & Value-Add Services</h3>
+                </div>
+
+                <div class="form-row grid-3">
+                  <div class="form-group">
+                    <label for="phone_service">Phone Service</label>
+                    <div class="select-wrapper">
+                      <select id="phone_service" name="phone_service" class="form-control" onchange="handlePhoneServiceChange()">
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="multiple_lines">Multiple Lines</label>
+                    <div class="select-wrapper">
+                      <select id="multiple_lines" name="multiple_lines" class="form-control" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No phone service">No phone service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="internet_service">Internet Connection</label>
+                    <div class="select-wrapper">
+                      <select id="internet_service" name="internet_service" class="form-control highlight-select" onchange="handleInternetServiceChange()">
+                        <option value="Fiber optic" selected>Fiber optic (High Speed / Risk)</option>
+                        <option value="DSL">DSL (Standard)</option>
+                        <option value="No">No Internet Service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Add-on Services Grid -->
+                <div class="services-subgrid" id="addons-container">
+                  <div class="form-group">
+                    <label for="online_security"><i class="fa-solid fa-shield-virus"></i> Online Security</label>
+                    <div class="select-wrapper">
+                      <select id="online_security" name="online_security" class="form-control service-addon" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No internet service">No internet service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="online_backup"><i class="fa-solid fa-cloud-arrow-up"></i> Online Backup</label>
+                    <div class="select-wrapper">
+                      <select id="online_backup" name="online_backup" class="form-control service-addon" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No internet service">No internet service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="device_protection"><i class="fa-solid fa-laptop-medical"></i> Device Protection</label>
+                    <div class="select-wrapper">
+                      <select id="device_protection" name="device_protection" class="form-control service-addon" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No internet service">No internet service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="tech_support"><i class="fa-solid fa-headset"></i> Tech Support</label>
+                    <div class="select-wrapper">
+                      <select id="tech_support" name="tech_support" class="form-control service-addon" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No internet service">No internet service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="streaming_tv"><i class="fa-solid fa-tv"></i> Streaming TV</label>
+                    <div class="select-wrapper">
+                      <select id="streaming_tv" name="streaming_tv" class="form-control service-addon" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No internet service">No internet service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="streaming_movies"><i class="fa-solid fa-film"></i> Streaming Movies</label>
+                    <div class="select-wrapper">
+                      <select id="streaming_movies" name="streaming_movies" class="form-control service-addon" onchange="updateDerivedPreview()">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No internet service">No internet service</option>
+                      </select>
+                      <i class="fa-solid fa-chevron-down select-icon"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Submit Actions -->
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                  <i class="fa-solid fa-rotate-left"></i> Reset Fields
+                </button>
+                <button type="submit" class="btn btn-primary" id="btn-submit-predict">
+                  <i class="fa-solid fa-bolt-lightning"></i>
+                  <span>Execute Churn Prediction</span>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Right Column: Interactive Prediction Results -->
+          <div class="results-container">
+            
+            <!-- Result Placeholder Before Prediction -->
+            <div id="results-placeholder" class="glass-panel results-empty">
+              <div class="empty-icon-pulse">
+                <i class="fa-solid fa-chart-pie"></i>
+              </div>
+              <h3>AI Inference Engine Ready</h3>
+              <p>Configure customer parameters on the left or select a preset archetype above to calculate churn probability and retention strategies.</p>
+              <div class="features-summary-list">
+                <div class="f-pill"><i class="fa-solid fa-check"></i> 37 Scored Features</div>
+                <div class="f-pill"><i class="fa-solid fa-check"></i> Real-time Scaling</div>
+                <div class="f-pill"><i class="fa-solid fa-check"></i> Factor Attribution</div>
+              </div>
+            </div>
+
+            <!-- Dynamic Result Card -->
+            <div id="results-card" class="glass-panel results-active-card hidden">
+              
+              <!-- Top Result Status Header -->
+              <div class="result-hero" id="result-hero-box">
+                <div class="hero-status-row">
+                  <span class="risk-badge-lg" id="res-risk-badge">CRITICAL CHURN RISK</span>
+                  <span class="model-tag">Logistic Regression v1.0</span>
+                </div>
+
+                <!-- Circular Probability Gauge -->
+                <div class="gauge-container">
+                  <div class="circular-progress" id="churn-progress-circle">
+                    <div class="progress-inner">
+                      <div class="churn-pct-number" id="res-churn-pct">92.7%</div>
+                      <div class="churn-pct-label">Churn Probability</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dual Probability Bars -->
+                <div class="probability-split">
+                  <div class="prob-segment">
+                    <div class="prob-meta">
+                      <span><i class="fa-solid fa-user-xmark"></i> At-Risk Churn</span>
+                      <strong id="res-prob-churn-val">92.7%</strong>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill churn-fill" id="bar-fill-churn" style="width: 92.7%"></div>
+                    </div>
+                  </div>
+
+                  <div class="prob-segment">
+                    <div class="prob-meta">
+                      <span><i class="fa-solid fa-user-check"></i> Customer Retention</span>
+                      <strong id="res-prob-retention-val">7.3%</strong>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill retention-fill" id="bar-fill-retention" style="width: 7.3%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Derived Metrics Breakdown -->
+              <div class="metrics-grid">
+                <div class="metric-card">
+                  <div class="m-title">Total Subscriptions</div>
+                  <div class="m-val" id="res-m-services">2 Services</div>
+                </div>
+                <div class="metric-card">
+                  <div class="m-title">Monthly Spend Ratio</div>
+                  <div class="m-val" id="res-m-spend">$75.00/mo</div>
+                </div>
+                <div class="metric-card">
+                  <div class="m-title">Risk Segment Flag</div>
+                  <div class="m-val" id="res-m-riskflag">Active (1)</div>
+                </div>
+                <div class="metric-card">
+                  <div class="m-title">Payment Risk</div>
+                  <div class="m-val" id="res-m-paymentrisk">Electronic Check</div>
+                </div>
+              </div>
+
+              <!-- Top Attribution Factors -->
+              <div class="attribution-section">
+                <div class="section-title">
+                  <i class="fa-solid fa-chart-simple"></i>
+                  <h4>Feature Risk Contribution Breakdown</h4>
+                </div>
+
+                <div class="attribution-lists">
+                  <!-- Risk Drivers -->
+                  <div class="attrib-box risk-drivers">
+                    <div class="attrib-header text-danger">
+                      <i class="fa-solid fa-arrow-trend-up"></i> Top Factors Increasing Churn
+                    </div>
+                    <div id="risk-factors-list" class="factors-list">
+                      <!-- Dynamic rows -->
+                    </div>
+                  </div>
+
+                  <!-- Retention Drivers -->
+                  <div class="attrib-box retention-drivers">
+                    <div class="attrib-header text-success">
+                      <i class="fa-solid fa-arrow-trend-down"></i> Top Factors Securing Retention
+                    </div>
+                    <div id="retention-factors-list" class="factors-list">
+                      <!-- Dynamic rows -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Retention Recommendations -->
+              <div class="recommendations-section">
+                <div class="section-title">
+                  <i class="fa-solid fa-lightbulb"></i>
+                  <h4>Automated Retention Playbook</h4>
+                </div>
+                <div id="recommendations-container" class="recs-list">
+                  <!-- Dynamic recommendation cards -->
+                </div>
+              </div>
+
+              <!-- Actions / Export -->
+              <div class="results-actions">
+                <button type="button" class="btn btn-outline" onclick="copyPredictionJSON()">
+                  <i class="fa-solid fa-copy"></i> Copy JSON
+                </button>
+                <button type="button" class="btn btn-outline" onclick="window.print()">
+                  <i class="fa-solid fa-print"></i> Print Report
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: BATCH CSV PREDICTION                                       -->
+      <!-- ================================================================= -->
+      <section class="tab-pane" id="pane-batch-predict">
+        
+        <div class="batch-layout">
+          <!-- Upload Area & Controls -->
+          <div class="glass-panel batch-upload-panel">
+            <div class="panel-header">
+              <div class="title-with-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h2>Batch CSV Prediction & Portfolio Analytics</h2>
+              </div>
+              <a href="/api/sample-csv" class="btn btn-sm btn-outline" download>
+                <i class="fa-solid fa-download"></i> Download Sample CSV
+              </a>
+            </div>
+
+            <p class="panel-desc">
+              Upload customer datasets in CSV format. The NexaTel AI engine automatically maps schema columns, executes real-time feature engineering for all rows, and outputs prioritized churn risk scores.
+            </p>
+
+            <!-- Drag & Drop Zone -->
+            <div class="drop-zone" id="csv-drop-zone">
+              <input type="file" id="batch-file-input" accept=".csv" class="file-input-hidden">
+              <div class="drop-zone-content">
+                <div class="drop-icon">
+                  <i class="fa-solid fa-file-csv"></i>
+                </div>
+                <h3>Drag & Drop your customer CSV file here</h3>
+                <p>or <button type="button" class="btn-link" onclick="document.getElementById('batch-file-input').click()">browse from your device</button></p>
+                <span class="file-spec-hint">Supports standard Telco Churn CSV format with customer demographics, billing, and services.</span>
+              </div>
+            </div>
+
+            <!-- Upload Progress & Status -->
+            <div id="batch-loading" class="batch-loader hidden">
+              <div class="spinner-ring"></div>
+              <p>Processing batch records & computing 37-feature transformations...</p>
+            </div>
+          </div>
+
+          <!-- Batch Results Summary & Table -->
+          <div id="batch-results-wrapper" class="glass-panel batch-results hidden">
+            
+            <div class="batch-summary-header">
+              <div class="summary-title-group">
+                <h3>Batch Analysis Complete</h3>
+                <span class="file-name-badge" id="batch-filename-display">customers.csv</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportEnrichedCSV()">
+                <i class="fa-solid fa-file-export"></i> Export Enriched CSV
+              </button>
+            </div>
+
+            <!-- Aggregate KPI Cards -->
+            <div class="batch-kpis-grid">
+              <div class="kpi-card">
+                <div class="kpi-lbl">Total Customers Evaluated</div>
+                <div class="kpi-val text-primary" id="kpi-total">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-lbl">Critical High-Risk Customers</div>
+                <div class="kpi-val text-danger" id="kpi-high-risk">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-lbl">Portfolio Churn Rate</div>
+                <div class="kpi-val text-warning" id="kpi-churn-rate">0.0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-lbl">Avg Churn Probability</div>
+                <div class="kpi-val text-info" id="kpi-avg-prob">0.0%</div>
+              </div>
+            </div>
+
+            <!-- Table Search and Filter -->
+            <div class="table-controls">
+              <div class="search-input-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="batch-table-search" placeholder="Search by customer ID, contract, payment..." oninput="filterBatchTable()">
+              </div>
+              <div class="filter-group">
+                <select id="batch-risk-filter" class="form-control select-sm" onchange="filterBatchTable()">
+                  <option value="ALL">All Risk Levels</option>
+                  <option value="High">High Risk Only</option>
+                  <option value="Medium">Medium Risk Only</option>
+                  <option value="Low">Low Risk Only</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="table-responsive">
+              <table class="data-table" id="batch-data-table">
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th>Contract</th>
+                    <th>Tenure</th>
+                    <th>Internet</th>
+                    <th>Payment Method</th>
+                    <th>Monthly Charges</th>
+                    <th>Churn Risk</th>
+                    <th>Probability</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-table-body">
+                  <!-- Dynamic CSV rows -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: MODEL ARCHITECTURE & WEIGHTS                               -->
+      <!-- ================================================================= -->
+      <section class="tab-pane" id="pane-model-info">
+        
+        <div class="model-info-grid">
+          
+          <!-- Left Column: Specs & Pipeline -->
+          <div class="glass-panel info-panel">
+            <div class="panel-header">
+              <div class="title-with-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+                <h2>Model Pipeline Architecture</h2>
+              </div>
+            </div>
+
+            <div class="model-spec-cards">
+              <div class="spec-item">
+                <span class="spec-key">Algorithm</span>
+                <span class="spec-val">Logistic Regression (L2 Regularization)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">Optimization Solver</span>
+                <span class="spec-val">L-BFGS (max_iter = 1000)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">Input Dimensionality</span>
+                <span class="spec-val">37 Standardized Continuous & One-Hot Features</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">Data Preprocessor</span>
+                <span class="spec-val">StandardScaler (Mean & Unit Variance)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">Model Intercept ($b$)</span>
+                <span class="spec-val" id="spec-intercept">-0.701286</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-key">Prediction Classes</span>
+                <span class="spec-val">0 (Retained / No Churn) | 1 (Churn Risk)</span>
+              </div>
+            </div>
+
+            <div class="math-explainer">
+              <h4><i class="fa-solid fa-square-root-variable"></i> Mathematical Decision Function</h4>
+              <div class="math-code">
+                $$P(\text{Churn} = 1 \mid \mathbf{x}) = \sigma\left( b + \sum_{i=1}^{37} w_i \cdot \frac{x_i - \mu_i}{\sigma_i} \right)$$
+              </div>
+              <p>Where $\sigma(z) = \frac{1}{1 + e^{-z}}$. Positive coefficients ($w_i > 0$) amplify churn likelihood, while negative coefficients ($w_i < 0$) reinforce customer retention.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Top Weights Chart -->
+          <div class="glass-panel weights-panel">
+            <div class="panel-header">
+              <div class="title-with-icon">
+                <i class="fa-solid fa-chart-column"></i>
+                <h2>Feature Coefficients ($w_i$)</h2>
+              </div>
+              <span class="badge-pill">37 Total Factors</span>
+            </div>
+
+            <p class="panel-desc">
+              Linear weights learned during training. Red indicates positive weights (risk factors), while green indicates negative weights (retention factors).
+            </p>
+
+            <div class="weights-chart-container" id="weights-chart-box">
+              <!-- Dynamically populated horizontal bars -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span>&copy; 2026 NexaTel AI Intelligence Systems. All rights reserved.</span>
+        </div>
+        <div class="footer-right">
+          <span>Production ML Deployment</span>
+          <span class="dot-separator">•</span>
+          <span>FastAPI</span>
+          <span class="dot-separator">•</span>
+          <span>Scikit-Learn</span>
+          <span class="dot-separator">•</span>
+          <span>Render Cloud</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
